@@ -1,4 +1,4 @@
-# PRG2104 Assignment 2 — Group NN
+# PRG2104 Assignment 2 — Group 88
 
 - Dataset: # — NYC Restaurants — Food Ordering & Delivery, kaggle.com/datasets/ahsan81/food-ordering-
   and-delivery-app-dataset, CC0: Public Domain
