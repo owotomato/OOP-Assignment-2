@@ -1,6 +1,6 @@
 # Design
 
-Date: 2026-12-17
+Date: 17 Dec 2026
 
 ## 1. Project Overview
 
