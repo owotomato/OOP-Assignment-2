@@ -1,0 +1,5 @@
+order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_week,rating,food_preparation_time,delivery_time
+1001,201,"Pizza, Pasta & More",Italian,20,Weekday,5,25,15
+1002,202,Sushi World,Japanese,30,Weekend,4,30,20
+1003,203,Taco Fiesta,Mexican,15,Weekday,Not given,20,25
+1004,204,Curry House,Indian,25,Weekend,5,35,30
