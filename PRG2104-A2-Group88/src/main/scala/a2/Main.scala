@@ -6,7 +6,7 @@ import a2.report.ReportFormatter
 import java.nio.file.Path
 import scala.util.{Failure, Success}
 
-/** Entry point: `sbt "run <file>"`; with no argument reads data/food_order.csv.
+/** Entry point: `sbt "run <file>"`; with no argument reads data/dataset.csv.
   * Print ONLY the five sections to standard output (see brief, Section 1.4). */
 @main def analyse(args: String*): Unit =
   val path = args.headOption.getOrElse("data/food_order.csv")
