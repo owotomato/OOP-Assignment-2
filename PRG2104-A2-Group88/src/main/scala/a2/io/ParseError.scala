@@ -8,15 +8,17 @@ enum ParseError:
   case InvalidDayType(line: Int, value: String)
   case InvalidRating(line: Int, value: String)
   case OutOfRange(line: Int, column: String, value: String, reason: String)
+  case DuplicateRow(line: Int, originalLine: Int, raw: String)
 
   def lineNumber: Int = this match
     case WrongColumnCount(l, _, _, _) => l
-    case MissingField(l, _, _)        => l
-    case InvalidInt(l, _, _)          => l
-    case InvalidDouble(l, _, _)       => l
-    case InvalidDayType(l, _)         => l
-    case InvalidRating(l, _)          => l
-    case OutOfRange(l, _, _, _)       => l
+    case MissingField(l, _, _)         => l
+    case InvalidInt(l, _, _)           => l
+    case InvalidDouble(l, _, _)        => l
+    case InvalidDayType(l, _)          => l
+    case InvalidRating(l, _)           => l
+    case OutOfRange(l, _, _, _)        => l
+    case DuplicateRow(l, _, _)         => l
 
   def category: String = this match
     case _: WrongColumnCount => "WrongColumnCount"
@@ -26,19 +28,14 @@ enum ParseError:
     case _: InvalidDayType   => "InvalidDayType"
     case _: InvalidRating    => "InvalidRating"
     case _: OutOfRange       => "OutOfRange"
+    case _: DuplicateRow     => "DuplicateRow"
 
   def message: String = this match
-    case WrongColumnCount(l, exp, act, _) =>
-      s"Line $l: expected $exp columns, found $act"
-    case MissingField(l, col, _) =>
-      s"Line $l: missing required field '$col'"
-    case InvalidInt(l, col, v) =>
-      s"Line $l: invalid integer '$v' in '$col'"
-    case InvalidDouble(l, col, v) =>
-      s"Line $l: invalid decimal '$v' in '$col'"
-    case InvalidDayType(l, v) =>
-      s"Line $l: invalid day_of_the_week '$v' (expected Weekday or Weekend)"
-    case InvalidRating(l, v) =>
-      s"Line $l: invalid rating '$v' (expected 1..5 or 'Not given')"
-    case OutOfRange(l, col, v, reason) =>
-      s"Line $l: '$col' value '$v' out of range ($reason)"
+    case WrongColumnCount(l, exp, act, _) => s"Line $l: expected $exp columns, found $act"
+    case MissingField(l, col, _)          => s"Line $l: missing required field '$col'"
+    case InvalidInt(l, col, v)            => s"Line $l: invalid integer '$v' in '$col'"
+    case InvalidDouble(l, col, v)         => s"Line $l: invalid decimal '$v' in '$col'"
+    case InvalidDayType(l, v)             => s"Line $l: invalid day_of_the_week '$v' (expected Weekday or Weekend)"
+    case InvalidRating(l, v)              => s"Line $l: invalid rating '$v' (expected 1..5 or 'Not given')"
+    case OutOfRange(l, col, v, reason)    => s"Line $l: '$col' value '$v' out of range ($reason)"
+    case DuplicateRow(l, orig, _)         => s"Line $l: duplicate row (first seen on line $orig)"
