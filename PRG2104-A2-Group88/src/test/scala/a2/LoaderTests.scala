@@ -5,7 +5,7 @@ import a2.model.DayType
 import java.nio.file.Path
 
   // Handles unit tests for CSV loading and malformed row handling using good_data.csv and bad_data.csv
-class LoaderSuite extends munit.FunSuite:
+class LoaderTests extends munit.FunSuite:
 
   test("reads all 4 valid rows from good_data.csv including the quoted commas and Not given rating"){
     val goodResult = FoodOrderLoader.load(Path.of("src/test/resources/fixtures/good_data.csv")).get

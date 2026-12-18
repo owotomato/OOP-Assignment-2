@@ -1,0 +1,7 @@
+order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_week,rating,food_preparation_time,delivery_time
+2001,301,Burger Barn,American,10,Weekday,4,20,15
+
+2002,302,Noodle Bar,Chinese,15,Weekend,5,25,20
+2003,303,Salad Stop,American,20,Weekday,3
+2004,304,,Italian,25,Weekend,4,30,25
+2005,305,Diner Deluxe,American,free,Weekday,3,20,20

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ScalaCompilerConfiguration">
+    <option name="separateProdTestSources" value="true" />
+    <profile name="sbt 1" modules="PRG2104-A2,prg2104-a2-group88_6417,prg2104-a2-group88_6417.main,prg2104-a2-group88_6417.test" />
+    <profile name="sbt 2" modules="PRG2104-A2.main,PRG2104-A2.test">
+      <option name="deprecationWarnings" value="true" />
+      <option name="featureWarnings" value="true" />
+      <parameters>
+        <parameter value="-Wunused:all" />
+      </parameters>
+    </profile>
+  </component>
+</project>

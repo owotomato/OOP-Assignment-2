@@ -1,0 +1,55 @@
+Reading data/dataset.csv
+== DATA QUALITY ==
+=== Data Quality Report ===
+Total data rows : 1898
+Valid rows      : 1898 (100.00%)
+Rejected rows   : 0
+Unrated orders  : 736 ('Not given' -> None)
+
+Errors by type:
+  (none)
+
+Sample errors (up to 10):
+  (none)
+== Q1 ==
+1|Shake Shack|3579.53
+2|The Meatball Shop|2145.21
+3|Blue Ribbon Sushi|1903.95
+4|Blue Ribbon Fried Chicken|1662.29
+5|Parm|1112.76
+6|RedFarm Broadway|965.13
+== Q2 ==
+American|14.12
+Chinese|14.12
+French|20.47
+Indian|16.15
+Italian|14.48
+Japanese|14.07
+Korean|12.18
+Mediterranean|14.00
+Mexican|15.57
+Middle Eastern|16.30
+Southern|16.11
+Spanish|16.52
+Thai|19.35
+Vietnamese|12.13
+== Q3 ==
+Kambi Ramen House|32.93|19.00
+Bhatti Indian Grill|31.12|22.50
+Lucky Strike|29.25|21.00
+Rohm Thai|29.10|23.00
+Klong|29.05|24.00
+Socarrat Paella Bar|25.22|20.00
+Byblos Restaurant|24.74|18.00
+Bistango|23.04|20.00
+Delicatessen|22.79|19.40
+Le Grainne Cafe|22.61|23.00
+Go! Go! Curry!|22.41|23.67
+DuMont Burger|21.95|23.00
+Chipotle Mexican Grill $1.99 Delivery|21.38|23.87
+Hill Country Fried Chicken|20.89|22.64
+Tarallucci e Vino Restaurant|20.35|24.00
+Dickson's Farmstand Meats|20.31|22.67
+CafÌ© China|19.90|23.67
+== Q4 ==
+Weekend|150.98
