@@ -1,5 +1,6 @@
 package a2.io
 
+/**This indicates a formatting or validation error that occurred during the parsing of a CSV row. */
 enum ParseError:
   case WrongColumnCount(line: Int, expected: Int, actual: Int, raw: String)
   case MissingField(line: Int, column: String, raw: String)
@@ -10,6 +11,7 @@ enum ParseError:
   case OutOfRange(line: Int, column: String, value: String, reason: String)
   case DuplicateRow(line: Int, originalLine: Int, raw: String)
 
+  /** Returns 1-based CSV line number where the error occured */
   def lineNumber: Int = this match
     case WrongColumnCount(l, _, _, _) => l
     case MissingField(l, _, _)         => l
@@ -20,6 +22,7 @@ enum ParseError:
     case OutOfRange(l, _, _, _)        => l
     case DuplicateRow(l, _, _)         => l
 
+  /** Returns short category label used in grouping the errors in the reports */
   def category: String = this match
     case _: WrongColumnCount => "WrongColumnCount"
     case _: MissingField     => "MissingField"
@@ -30,6 +33,7 @@ enum ParseError:
     case _: OutOfRange       => "OutOfRange"
     case _: DuplicateRow     => "DuplicateRow"
 
+  /** Returns a readable description of the parsing error. */
   def message: String = this match
     case WrongColumnCount(l, exp, act, _) => s"Line $l: expected $exp columns, found $act"
     case MissingField(l, col, _)          => s"Line $l: missing required field '$col'"
