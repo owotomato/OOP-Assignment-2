@@ -1,9 +1,9 @@
 package a2
 
-import a2.analysis.Query
+import a2.analysis.{Q1Analysis, Q2Analysis, Query}
 import a2.model.{DayType, FoodOrder}
 
-//Unit tests for the Query combinators
+/** Unit tests for the D1 composable [[Query]] combinators. */
 class QueryD1Tests extends munit.FunSuite:
 
   // Helper function so that I don't have to keep typing all FoodOrder fields for every test row
@@ -64,4 +64,30 @@ class QueryD1Tests extends munit.FunSuite:
       .andThen(Query.identity[FoodOrder].map(_.restaurantName))
 
     assertEquals(pipeline(rows), Seq("FastEats", "QuickBite"))
+  }
+
+  test("Query combinators return empty sequence on empty input") {
+    val pipeline = Query.identity[FoodOrder]
+      .filter(_.costOfOrder > 10.0)
+      .map(_.restaurantName)
+
+    assertEquals(pipeline(Seq.empty), Seq.empty)
+  }
+
+  test("Q1 and Q2 composed Query pipelines produce expected results") {
+    val rows = Seq(
+      makeOrder(1, "Alpha", "Thai", 30.0),
+      makeOrder(2, "Alpha", "Thai", 20.0),
+      makeOrder(3, "Beta", "American", 40.0)
+    )
+
+    // Q1: Alpha total = 50.0, Beta total = 40.0
+    val q1 = Q1Analysis.query(rows)
+    assertEquals(q1.head.name, "Alpha")
+    assertEqualsDouble(q1.head.value, 50.0, 1e-6)
+
+    // Q2: American median = 40.0, Thai median = (20 + 30) / 2 = 25.0
+    val q2 = Q2Analysis.query(rows)
+    assertEquals(q2.map(_.key), Seq("American", "Thai"))
+    assertEqualsDouble(q2(1).value, 25.0, 1e-6)
   }
