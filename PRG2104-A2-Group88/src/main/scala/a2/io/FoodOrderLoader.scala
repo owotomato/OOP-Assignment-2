@@ -19,14 +19,23 @@ object FoodOrderLoader:
       val lines = source.getLines().zipWithIndex.toList
       val dataLines = lines.drop(1).filterNot { case (line, _) => line.trim.isEmpty }
 
-      val parsed = dataLines.map { case (line, idx) =>
-        parseRow(line, lineNumber = idx + 1)
-      }
+      // added duplicate row rejection
+      val (ordersRev, errorsRev, _) =
+        dataLines.foldLeft((List.empty[FoodOrder], List.empty[ParseError], Map.empty[String, Int])) {
+          case ((orders, errors, seen), (line, idx)) =>
+            val lineNum = idx + 1
+            seen.get(line) match
+              case Some(origLine) =>
+                (orders, ParseError.DuplicateRow(lineNum, origLine, line) :: errors, seen)
+              case None =>
+                parseRow(line, lineNum) match
+                  case Left(err) =>
+                    (orders, err :: errors, seen)
+                  case Right(order) =>
+                    (order :: orders, errors, seen.updated(line, lineNum))
+        }
 
-      val errors = parsed.collect { case Left(err) => err }
-      val orders = parsed.collect { case Right(order) => order }
-
-      LoadResult(orders, errors, dataLines.size)
+      LoadResult(ordersRev.reverse, errorsRev.reverse, dataLines.size)
     }
 
   def parseRow(line: String, lineNumber: Int): Either[ParseError, FoodOrder] =
@@ -57,23 +66,24 @@ object FoodOrderLoader:
   private def parsePositiveInt(raw: String, col: String, lineNum: Int): Either[ParseError, Int] =
     val trimmed = raw.trim
     trimmed.toIntOption match
-      case None                   => Left(ParseError.InvalidInt(lineNum, col, trimmed))
-      case Some(n) if n <= 0      => Left(ParseError.OutOfRange(lineNum, col, trimmed, "must be > 0"))
-      case Some(n)                => Right(n)
+      case None              => Left(ParseError.InvalidInt(lineNum, col, trimmed))
+      case Some(n) if n <= 0 => Left(ParseError.OutOfRange(lineNum, col, trimmed, "must be > 0"))
+      case Some(n)           => Right(n)
 
   private def parseNonNegativeInt(raw: String, col: String, lineNum: Int): Either[ParseError, Int] =
     val trimmed = raw.trim
     trimmed.toIntOption match
-      case None                   => Left(ParseError.InvalidInt(lineNum, col, trimmed))
-      case Some(n) if n < 0       => Left(ParseError.OutOfRange(lineNum, col, trimmed, "must be >= 0"))
-      case Some(n)                => Right(n)
+      case None             => Left(ParseError.InvalidInt(lineNum, col, trimmed))
+      case Some(n) if n < 0 => Left(ParseError.OutOfRange(lineNum, col, trimmed, "must be >= 0"))
+      case Some(n)          => Right(n)
 
   private def parsePositiveDouble(raw: String, col: String, lineNum: Int): Either[ParseError, Double] =
     val trimmed = raw.trim
     trimmed.toDoubleOption match
-      case None                   => Left(ParseError.InvalidDouble(lineNum, col, trimmed))
-      case Some(d) if d <= 0.0    => Left(ParseError.OutOfRange(lineNum, col, trimmed, "must be > 0"))
-      case Some(d)                => Right(d)
+      case None                             => Left(ParseError.InvalidDouble(lineNum, col, trimmed))
+      // added finite check for numbers
+      case Some(d) if !d.isFinite || d <= 0 => Left(ParseError.OutOfRange(lineNum, col, trimmed, "must be finite and > 0"))
+      case Some(d)                          => Right(d)
 
   private def parseDayType(raw: String, lineNum: Int): Either[ParseError, DayType] =
     raw.trim.toLowerCase match

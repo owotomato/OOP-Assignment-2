@@ -1,16 +1,7 @@
-Reading data/dataset.csv
 == DATA QUALITY ==
-=== Data Quality Report ===
-Total data rows : 1898
-Valid rows      : 1898 (100.00%)
-Rejected rows   : 0
-Unrated orders  : 736 ('Not given' -> None)
-
-Errors by type:
-  (none)
-
-Sample errors (up to 10):
-  (none)
+read|1898
+accepted|1898
+rejected|0
 == Q1 ==
 1|Shake Shack|3579.53
 2|The Meatball Shop|2145.21
@@ -50,6 +41,6 @@ Chipotle Mexican Grill $1.99 Delivery|21.38|23.87
 Hill Country Fried Chicken|20.89|22.64
 Tarallucci e Vino Restaurant|20.35|24.00
 Dickson's Farmstand Meats|20.31|22.67
-CafÌ© China|19.90|23.67
+Caf├î┬⌐ China|19.90|23.67
 == Q4 ==
 Weekend|150.98
