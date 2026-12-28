@@ -5,15 +5,29 @@ import java.nio.file.Path
 import scala.io.Source
 import scala.util.{Try, Using}
 
+/** Aggregated outcome of loading a food-orders CSV file.
+ *
+ * @param orders        successfully parsed [[FoodOrder]] records
+ * @param errors        parse errors collected from invalid rows
+ * @param totalDataRows total non-empty data rows read (excluding header)
+ */
+
 final case class LoadResult(
                              orders: List[FoodOrder],
                              errors: List[ParseError],
                              totalDataRows: Int
                            )
 
+/** Loads and validates food-order records from a UTF-8 CSV file. */
 object FoodOrderLoader:
   private val ExpectedColumns = 9
-
+  
+  /** Reads the CSV at `path`, skips the header and blank lines, rejects duplicate
+   * rows, and collects valid orders alongside parse errors.
+   *
+   * @param path filesystem path to the input CSV file
+   * @return `Success(result)` with loaded orders and errors, or `Failure` if reading fails
+   */
   def load(path: Path): Try[LoadResult] =
     Using(Source.fromFile(path.toFile, "UTF-8")) { source =>
       val lines = source.getLines().zipWithIndex.toList
@@ -38,6 +52,12 @@ object FoodOrderLoader:
       LoadResult(ordersRev.reverse, errorsRev.reverse, dataLines.size)
     }
 
+  /** Parses and validates a single CSV data row into a [[FoodOrder]].
+   *
+   * @param line       raw CSV line text
+   * @param lineNumber 1-based line number from the source file (used in error reporting)
+   * @return `Right(order)` if valid, or `Left(error)` for the first validation failure
+   */
   def parseRow(line: String, lineNumber: Int): Either[ParseError, FoodOrder] =
     val cols = splitCsvLine(line)
     if cols.length != ExpectedColumns then
